@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'Anton', sans-serif;
+  --font-bebas: 'Bebas Neue', sans-serif;
+
+  --color-brand-black: #0a0a0d;
+  --color-brand-black-2: #121216;
+  --color-brand-black-3: #1a1a20;
+  --color-brand-bone: #f1ede4;
+  --color-brand-bone-dim: #a9a59c;
+  --color-brand-violet: #8b5cf6;
+  --color-brand-violet-dim: #5b3ea3;
+  --color-brand-signal: #ff3b54;
+  --color-brand-gold: #d8b25c;
+}
+
+:root {
+  --black: #0a0a0d;
+  --black-2: #121216;
+  --black-3: #1a1a20;
+  --bone: #f1ede4;
+  --bone-dim: #a9a59c;
+  --violet: #8b5cf6;
+  --violet-dim: #5b3ea3;
+  --signal: #ff3b54;
+  --gold: #d8b25c;
+  --line: rgba(241, 237, 228, 0.12);
+}
+
+body {
+  background-color: var(--black);
+  color: var(--bone);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Utilities for the Divine Theme */
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.shimmer-text {
+  background: linear-gradient(100deg, var(--bone) 40%, var(--violet) 60%, var(--signal) 80%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-14deg); }
+  50% { transform: rotate(14deg); }
+}
+
+.swaying-beam {
+  animation: sway 7s ease-in-out infinite;
+}
+
+@keyframes scrolldrip {
+  0% { top: -100%; }
+  60% { top: 100%; }
+  100% { top: 100%; }
+}
+
+.drip-animation {
+  animation: scrolldrip 1.8s ease-in-out infinite;
+}
+
+/* Custom grain overlay */
+.grain-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Glass panel */
+.glass-panel {
+  background: rgba(10, 10, 13, 0.55);
+  backdrop-filter: blur(6px);
+  border-top: 1px solid var(--line);
+}

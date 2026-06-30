@@ -1,0 +1,6 @@
+{
+  "name": "Divine Band Showcase",
+  "description": "A high-fidelity live music band website showcasing pro-grade sound, intelligent lighting rigs, 3D live concert tours, and modular booking services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
