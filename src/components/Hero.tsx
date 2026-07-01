@@ -91,6 +91,24 @@ export default function Hero() {
         transition: 'background 0.8s ease'
       }}
     >
+      {/* Immersive 3D Parallax Background Image Layer (Rotated as Landscape and Sized to Fit Screen) */}
+      <div
+        className="absolute inset-0 z-0 pointer-events-none overflow-hidden select-none transition-transform duration-300 ease-out"
+        style={{
+          transform: `translateX(${mouseOffset.x * -0.4}px) translateY(${mouseOffset.y * -0.4}px)`
+        }}
+      >
+        <div
+          className="absolute top-1/2 left-1/2 w-[100vh] h-[100vw] bg-cover bg-center opacity-25 md:opacity-35"
+          style={{
+            backgroundImage: `url('https://res.cloudinary.com/yhvhziyd/image/upload/f_auto,q_auto/Brook___One_Piece_1_burdct')`,
+            transform: 'translate(-50%, -50%) rotate(-90deg) scale(1.6)',
+            mixBlendMode: 'luminosity'
+          }}
+          referrerPolicy="no-referrer"
+        />
+      </div>
+
       {/* Swaying Beam Light Rig */}
       <div
         className="absolute inset-0 z-0 pointer-events-none transition-transform duration-300 ease-out"
